@@ -1,9 +1,6 @@
 import streamlit as st
-from streamlit_chat import message
-import requests
 from ingest import carregar_documentos, gerar_chunks, criar_vetores
 from rag import gerar_resposta
-from st_chat_message import message
 
 dbCarregado = False
 
