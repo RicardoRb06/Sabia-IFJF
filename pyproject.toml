@@ -3,12 +3,21 @@ name = "sabia-ifjf"
 version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
-    "chromadb",
-    "langchain-chroma",
-    "langchain-core",
-    "langchain-openai",
-    "langchain-text-splitters",
-    "openai",
-    "pypdf",
-    "streamlit",
+    "chromadb>=1.5.9",
+    "langchain-chroma>=1.2.0",
+    "langchain-core>=1.9.6",
+    "langchain-openai>=1.8.11",
+    "langchain-text-splitters>=1.2.0",
+    "openai>=3.74.1",
+    "pypdf>=7.4.2",
+    "streamlit>=1.69.0",
+]
+
+[dependency-groups]
+avaliacao = [
+    "nltk>=3.10.4",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "rouge>=1.0.1",
+    "sentence-transformers>=6.3.0",
 ]
