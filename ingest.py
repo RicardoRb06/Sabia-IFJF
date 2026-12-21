@@ -1,8 +1,8 @@
-from langchain.schema import Document
-from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain_community.vectorstores.chroma import Chroma
-from langchain_openai.embeddings import OpenAIEmbeddings
-from langchain_community.document_loaders import PyPDFLoader
+from langchain_core.documents import Document
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_chroma import Chroma
+from langchain_openai import OpenAIEmbeddings
+from pypdf import PdfReader
 from config import OPENAI_API_KEY
 import os
 
@@ -12,8 +12,11 @@ def carregar_documentos():
     for nome_arquivo in os.listdir(pasta_pdfs):
         if nome_arquivo.lower().endswith(".pdf"):
             caminho_pdf = os.path.join(pasta_pdfs, nome_arquivo)
-            loader = PyPDFLoader(caminho_pdf)
-            documentos.extend(loader.load())
+            for i, pagina in enumerate(PdfReader(caminho_pdf).pages):
+                documentos.append(Document(
+                    page_content=pagina.extract_text(),
+                    metadata={"source": caminho_pdf, "page": i},
+                ))
     return documentos
 
 def gerar_chunks(documents):
