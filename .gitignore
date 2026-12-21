@@ -12,3 +12,7 @@ __pycache__/
 
 # Documentos
 pdfs/
+
+# Gerados pelo app e pelos scripts
+db/
+resultados_modelos.xlsx
