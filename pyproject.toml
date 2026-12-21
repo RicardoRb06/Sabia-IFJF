@@ -1,0 +1,14 @@
+[project]
+name = "sabia-ifjf"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "chromadb",
+    "langchain-chroma",
+    "langchain-core",
+    "langchain-openai",
+    "langchain-text-splitters",
+    "openai",
+    "pypdf",
+    "streamlit",
+]
