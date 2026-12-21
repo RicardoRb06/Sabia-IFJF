@@ -9,3 +9,6 @@ __pycache__/
 # Chaves e segredos
 .env
 .streamlit/secrets.toml
+
+# Documentos
+pdfs/
