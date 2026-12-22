@@ -1,7 +1,7 @@
 from langchain_openai import ChatOpenAI
 from langchain_core.output_parsers import StrOutputParser
 from config import OPENAI_API_KEY, OPENROUTER_API_KEY
-from prompt import template
+from core.prompt import template
 from openai import OpenAI
 
 def gerar_resposta(user_query, db, modelo="gpt-4o-mini"):

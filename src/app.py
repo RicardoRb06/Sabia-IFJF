@@ -1,6 +1,6 @@
 import streamlit as st
 from ingest import carregar_documentos, gerar_chunks, criar_vetores
-from rag import gerar_resposta
+from core.rag import gerar_resposta
 
 dbCarregado = False
 
