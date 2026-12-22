@@ -7,7 +7,7 @@ from config import OPENAI_API_KEY
 import os
 
 def carregar_documentos():
-    pasta_pdfs = os.path.join(os.getcwd(), "pdfs")
+    pasta_pdfs = os.path.join(os.getcwd(), "src/pdfs")
     documentos = []
     for nome_arquivo in os.listdir(pasta_pdfs):
         if nome_arquivo.lower().endswith(".pdf"):
