@@ -1,13 +1,11 @@
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_chroma import Chroma
-from langchain_openai import OpenAIEmbeddings
 from pypdf import PdfReader
-from config import OPENAI_API_KEY
 import os
 
 def carregar_documentos():
-    pasta_pdfs = os.path.join(os.getcwd(), "src/pdfs")
+    pasta_pdfs = os.path.join(os.getcwd(), "pdfs")
     documentos = []
     for nome_arquivo in os.listdir(pasta_pdfs):
         if nome_arquivo.lower().endswith(".pdf"):
@@ -27,10 +25,11 @@ def gerar_chunks(documents):
     )
     return splitter.split_documents(documents)
 
-def criar_vetores(chunks):
-    db = Chroma.from_documents(
-        documents=chunks,
-        embedding=OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY),
-        persist_directory="db"
-    )
+def abrir_base(embedding):
+    db = Chroma(persist_directory="db", embedding_function=embedding)
+    if not db.get(limit=1)["ids"]:
+        chunks = gerar_chunks(carregar_documentos())
+        if not chunks:
+            raise ValueError("Nenhum PDF com texto foi encontrado em src/pdfs.")
+        db.add_documents(chunks)
     return db
